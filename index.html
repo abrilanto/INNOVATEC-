@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>15 prompts NotebookLM · Innovación Tecnológica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Spline+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E1614; --card:#13201C; --card-h:#16241F; --line:#21302C;
+    --line2:#28453D; --text:#E8EFEC; --soft:#9BB2AB; --teal:#7FB5A8; --green:#39C7A8;
+    --out-bg:#0B1310;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:'Spline Sans',sans-serif;}
+  .wrap{max-width:980px;margin:0 auto;padding:32px 20px 64px;}
+  .display{font-family:'Space Grotesk',sans-serif;}
+  /* header */
+  .head{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:28px;}
+  .kick{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+  .dot{width:10px;height:10px;border-radius:3px;background:var(--green);}
+  .kick span{font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--teal);}
+  h1{font-family:'Space Grotesk',sans-serif;font-size:34px;font-weight:700;margin:4px 0 6px;line-height:1.1;}
+  .lead{font-size:15px;color:var(--soft);max-width:640px;line-height:1.55;margin:0;}
+  /* grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;}
+  .card{text-align:left;cursor:pointer;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:16px 16px 18px;color:var(--text);display:flex;flex-direction:column;
+    gap:8px;min-height:132px;transition:transform .15s,border-color .15s,background .15s;}
+  .card:hover{transform:translateY(-3px);background:var(--card-h);}
+  .card-top{display:flex;justify-content:space-between;align-items:center;}
+  .num{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;}
+  .tag{font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;color:#fff;padding:3px 8px;
+    border-radius:20px;font-weight:600;}
+  .card-title{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:500;line-height:1.2;}
+  .card-desc{font-size:13px;color:var(--soft);line-height:1.45;}
+  /* detail */
+  .back{background:none;border:none;color:var(--teal);cursor:pointer;font-size:14px;margin-bottom:18px;padding:0;font-family:'Spline Sans',sans-serif;}
+  .meta-row{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+  .meta-step{font-family:'Space Grotesk',sans-serif;font-size:13px;color:var(--teal);}
+  h2{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;margin:2px 0 16px;}
+  .basebox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:26px;}
+  .label-up{font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--teal);margin-bottom:6px;}
+  .base-text{font-size:14.5px;color:#CFE0DA;line-height:1.55;font-style:italic;}
+  .section-h{font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--teal);margin-bottom:14px;}
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:13px;color:var(--soft);margin-bottom:6px;}
+  .field input,.field textarea{width:100%;background:var(--out-bg);border:1px solid var(--line2);border-radius:10px;
+    color:var(--text);font-size:14.5px;padding:11px 13px;font-family:'Spline Sans',sans-serif;outline:none;resize:vertical;}
+  .field input:focus,.field textarea:focus{border-color:var(--accent,#1F7A6D);}
+  .err{color:#F4A6A6;font-size:13.5px;margin-bottom:14px;}
+  .gen-btn{font-family:'Space Grotesk',sans-serif;color:#fff;border:none;border-radius:10px;padding:13px 22px;
+    font-size:15px;font-weight:600;cursor:pointer;margin-top:4px;}
+  .out{margin-top:28px;background:var(--out-bg);border:1px solid var(--line2);border-radius:14px;padding:18px 18px 16px;}
+  .out-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+  .out-title{font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--green);}
+  .copy-btn{background:transparent;color:var(--teal);border:1px solid var(--line2);border-radius:8px;padding:6px 14px;
+    font-size:13px;cursor:pointer;font-family:'Spline Sans',sans-serif;}
+  .copy-btn.done{background:#1C5046;color:#fff;border-color:#1C5046;}
+  .out-text{font-size:14.5px;color:var(--text);line-height:1.6;white-space:pre-wrap;}
+  .hidden{display:none;}
+  footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:#6E867E;line-height:1.6;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="head">
+    <div class="kick"><span class="dot"></span><span>NotebookLM · Innovación Tecnológica</span></div>
+    <h1>15 prompts para potenciar tu I+D</h1>
+    <p class="lead">Elegí un objetivo, contá sobre tu proyecto y obtené un prompt listo para pegar en NotebookLM, ya adaptado a tus fuentes.</p>
+  </div>
+
+  <div id="grid" class="grid"></div>
+
+  <div id="detail" class="hidden"></div>
+
+  <footer>
+    Las fuentes se cargan en NotebookLM (papers, reportes, patentes, datos). Cada prompt indica basarse solo en ese material y citar el origen.<br>
+    Hecho para CeReCoN · Brainmotion International.
+  </footer>
+</div>
+
+<script>
+const CAT_COLORS={
+  "Investigación":"#1F7A6D","Vigilancia":"#2C7DA0","Decisión":"#9C6644","Ideación":"#7B5EA7",
+  "Desarrollo":"#1B6E8C","Gestión":"#4A7C59","PI":"#A14A52","Comunicación":"#B07C2E"
+};
+const PROMPTS=[
+ {cat:"Investigación",title:"Estado del arte",desc:"Sintetizá enfoques, autores y vacíos de investigación.",
+  base:"Sintetizá el estado del arte sobre el tema: enfoques principales, autores referentes, resultados clave y vacíos de investigación.",
+  fmt:"Organizá la respuesta por líneas de investigación."},
+ {cat:"Investigación",title:"Brechas y oportunidades",desc:"Detectá problemas no resueltos y dónde innovar.",
+  base:"Identificá problemas no resueltos, limitaciones actuales y oportunidades de innovación que se podrían abordar.",
+  fmt:"Listá las oportunidades ordenadas por potencial de impacto."},
+ {cat:"Vigilancia",title:"Tendencias emergentes",desc:"Radar de tendencias por madurez e impacto.",
+  base:"Resumí las tendencias emergentes que aparecen en las fuentes.",
+  fmt:"Ordenalas por grado de madurez y potencial de impacto, en formato de radar/tabla."},
+ {cat:"Decisión",title:"Comparar tecnologías",desc:"Tabla comparativa de soluciones candidatas.",
+  base:"Compará las soluciones descritas en las fuentes.",
+  fmt:"Presentá una tabla: tecnología, madurez, costo estimado, requisitos, ventajas y limitaciones."},
+ {cat:"Ideación",title:"Generar ideas con restricciones",desc:"Soluciones viables a partir de requisitos.",
+  base:"Proponé 10 ideas de solución técnicamente viables a partir de los requisitos y restricciones del material.",
+  fmt:"Para cada idea indicá supuestos y riesgos."},
+ {cat:"Desarrollo",title:"Especificación de prototipo",desc:"De idea a especificación funcional.",
+  base:"Redactá una especificación funcional del prototipo.",
+  fmt:"Incluí objetivos, alcance, módulos, entradas/salidas y criterios de éxito."},
+ {cat:"Decisión",title:"Análisis de viabilidad",desc:"Viabilidad técnica, económica y operativa.",
+  base:"Evaluá la viabilidad de la propuesta.",
+  fmt:"Cubrí tres dimensiones —técnica, económica y operativa— con supuestos, riesgos y condiciones necesarias."},
+ {cat:"Gestión",title:"Roadmap por fases",desc:"Plan con hitos, entregables y dependencias.",
+  base:"Construí un roadmap del proyecto en fases (investigación, prototipo, piloto, escalado).",
+  fmt:"Incluí hitos, entregables y dependencias por fase."},
+ {cat:"PI",title:"Análisis de patentes",desc:"Qué protegen y dónde queda espacio libre.",
+  base:"Resumí las patentes o documentos de propiedad intelectual cargados.",
+  fmt:"Indicá qué protegen, el alcance de las reivindicaciones y posibles espacios libres para innovar."},
+ {cat:"Investigación",title:"Síntesis de resultados",desc:"De datos crudos a hallazgos comunicables.",
+  base:"Resumí los resultados de los datos o reportes de ensayo cargados.",
+  fmt:"Destacá su significancia y las conclusiones que se pueden extraer."},
+ {cat:"Gestión",title:"Propuesta de financiamiento",desc:"Borrador para convocatorias y subsidios.",
+  base:"Redactá un borrador de propuesta de proyecto.",
+  fmt:"Incluí problema, antecedentes, objetivos, metodología, impacto esperado y presupuesto tentativo."},
+ {cat:"Gestión",title:"Riesgos técnicos",desc:"Tabla de riesgos con mitigaciones.",
+  base:"Listá los riesgos técnicos del proyecto descrito en las fuentes.",
+  fmt:"Presentá una tabla: riesgo, probabilidad, impacto y estrategia de mitigación."},
+ {cat:"Comunicación",title:"Resumen para directivos",desc:"Lenguaje claro orientado a impacto.",
+  base:"Hacé un resumen ejecutivo del proyecto técnico cargado.",
+  fmt:"Máximo 200 palabras, lenguaje claro y orientado a impacto, para audiencia directiva."},
+ {cat:"Desarrollo",title:"Diseño de validación",desc:"Hipótesis, métricas y criterios.",
+  base:"Proponé un plan de validación del prototipo.",
+  fmt:"Incluí hipótesis a comprobar, métricas, métodos de prueba y criterios de aceptación."},
+ {cat:"Comunicación",title:"Glosario y conceptos",desc:"Vocabulario común para el equipo.",
+  base:"Generá un glosario de los términos técnicos, siglas y conceptos clave que aparecen en las fuentes.",
+  fmt:"Definí cada término según el contexto del material."}
+];
+
+const grid=document.getElementById('grid');
+const detail=document.getElementById('detail');
+
+function renderGrid(){
+  grid.innerHTML='';
+  PROMPTS.forEach((p,i)=>{
+    const c=CAT_COLORS[p.cat]||'#1F7A6D';
+    const el=document.createElement('button');
+    el.className='card';
+    el.onmouseenter=()=>el.style.borderColor=c;
+    el.onmouseleave=()=>el.style.borderColor='';
+    el.onclick=()=>openDetail(i);
+    el.innerHTML=`
+      <div class="card-top">
+        <span class="num" style="color:${c}">${String(i+1).padStart(2,'0')}</span>
+        <span class="tag" style="background:${c}">${p.cat}</span>
+      </div>
+      <div class="card-title">${p.title}</div>
+      <div class="card-desc">${p.desc}</div>`;
+    grid.appendChild(el);
+  });
+}
+
+let curIdx=null, lastPrompt='';
+
+function openDetail(i){
+  curIdx=i; lastPrompt='';
+  const p=PROMPTS[i]; const c=CAT_COLORS[p.cat]||'#1F7A6D';
+  grid.classList.add('hidden');
+  detail.classList.remove('hidden');
+  detail.style.setProperty('--accent',c);
+  detail.innerHTML=`
+    <button class="back" onclick="closeDetail()">← Volver a los 15 prompts</button>
+    <div class="meta-row">
+      <span class="tag" style="background:${c}">${p.cat}</span>
+      <span class="meta-step">Prompt ${String(i+1).padStart(2,'0')} / 15</span>
+    </div>
+    <h2>${p.title}</h2>
+    <div class="basebox" style="border-left:4px solid ${c}">
+      <div class="label-up">Prompt base</div>
+      <div class="base-text">${p.base} ${p.fmt}</div>
+    </div>
+    <div class="section-h">Contá sobre tu proyecto</div>
+    <div class="field"><label>Tema o proyecto *</label>
+      <input id="f-tema" placeholder="Ej.: interfaces cerebro-computadora para rehabilitación"></div>
+    <div class="field"><label>Tipo de fuentes cargadas</label>
+      <input id="f-fuentes" placeholder="Ej.: 12 papers académicos y 2 reportes de mercado"></div>
+    <div class="field"><label>Qué querés obtener</label>
+      <textarea id="f-obj" rows="2" placeholder="Ej.: identificar líneas de investigación con menos competencia"></textarea></div>
+    <div id="err" class="err hidden"></div>
+    <button class="gen-btn" style="background:${c}" onclick="generate()">Generar prompt personalizado ✦</button>
+    <div id="out" class="out hidden">
+      <div class="out-top">
+        <span class="out-title">✓ Prompt listo para NotebookLM</span>
+        <button class="copy-btn" id="copyBtn" onclick="copyPrompt()">Copiar</button>
+      </div>
+      <div class="out-text" id="outText"></div>
+    </div>`;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function closeDetail(){
+  detail.classList.add('hidden');
+  grid.classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function generate(){
+  const tema=document.getElementById('f-tema').value.trim();
+  const fuentes=document.getElementById('f-fuentes').value.trim();
+  const obj=document.getElementById('f-obj').value.trim();
+  const err=document.getElementById('err');
+  if(!tema){err.textContent='Indicá al menos el tema o proyecto.';err.classList.remove('hidden');return;}
+  err.classList.add('hidden');
+  const p=PROMPTS[curIdx];
+
+  let txt=`Estoy trabajando en ${tema}.`;
+  if(fuentes) txt+=` Las fuentes cargadas incluyen ${fuentes}.`;
+  txt+=`\n\n${p.base} ${p.fmt}`;
+  if(obj) txt+=`\n\nMi objetivo específico es: ${obj}.`;
+  txt+=`\n\nBasate únicamente en las fuentes cargadas y citá el origen de cada afirmación. Si algo no está en las fuentes, indicálo en lugar de inferirlo.`;
+
+  lastPrompt=txt;
+  document.getElementById('outText').textContent=txt;
+  const out=document.getElementById('out');
+  out.classList.remove('hidden');
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function copyPrompt(){
+  if(!lastPrompt) return;
+  navigator.clipboard.writeText(lastPrompt).then(()=>{
+    const b=document.getElementById('copyBtn');
+    b.textContent='¡Copiado!'; b.classList.add('done');
+    setTimeout(()=>{b.textContent='Copiar';b.classList.remove('done');},2000);
+  });
+}
+
+renderGrid();
+</script>
+</body>
+</html>
